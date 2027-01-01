@@ -1,6 +1,6 @@
 # Kalkulator podatkowy
 
-Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz przelicza VAT. Zna stawki na lata 2025, 2026 i 2027. Działa w terminalu, bez internetu i bez dodatkowych bibliotek.
+Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz przelicza VAT. Zna stawki na lata 2025, 2026 i 2027. Działa w terminalu i jako API dla innych programów, bez internetu i bez dodatkowych bibliotek.
 
 To pomoc w liczeniu, a nie porada podatkowa.
 
@@ -27,6 +27,7 @@ Dokładny opis jest w folderze docs:
 
 - [Jak program liczy](docs/jak-liczy.md): składki, koszty, podatek i ulgi krok po kroku
 - [Przykłady z wynikami](docs/przyklady.md)
+- [API dla innych programów](docs/api.pl.md): adresy, pola i błędy
 - [Budowa programu](docs/budowa.md): pliki, dodawanie nowego roku, testy
 
 ## Uruchomienie
@@ -91,6 +92,28 @@ Jedna kwota oznacza to samo wynagrodzenie co miesiąc. Dla zmiennego wynagrodzen
 | `--zus` | B2B | `pelny`, `preferencyjny` albo `ulga-na-start` |
 | `--stawka 8` | VAT | 23, 8, 5 albo 0 |
 | `--od-brutto` | VAT | podana kwota zawiera VAT |
+
+## API dla innych programów
+
+Inny program na tym samym komputerze może wysłać kwotę i opcje, a dostanie wynik w formacie JSON. Uruchom serwer:
+
+```
+python3 -m taxcalc.server
+```
+
+Działa pod adresem `http://127.0.0.1:8660`, dopóki nie wciśniesz Ctrl+C. Ile wynosi netto z faktury na 123 zł:
+
+```
+curl -X POST http://127.0.0.1:8660/v1/vat -d '{"amount": "123", "from_gross": true}'
+```
+
+Odpowiedź:
+
+```
+{"net": "100.00", "vat": "23.00", "gross": "123.00", "rate": 23}
+```
+
+Wszystkie adresy i pola opisuje [docs/api.pl.md](docs/api.pl.md).
 
 ## Czego program nie uwzględnia
 

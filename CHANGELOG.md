@@ -1,5 +1,24 @@
 # Historia zmian
 
+## 0.2.0 (2027-01-01)
+
+### Dodano
+
+- API: inne programy na tym samym komputerze mogą pytać kalkulator o wynik. Obejmuje etat, zlecenie, dzieło, B2B i VAT.
+- Opis API po polsku i po angielsku w folderze docs.
+
+### Zmieniono
+
+- Nic w obliczeniach ani w poleceniach terminala.
+
+### Naprawiono
+
+- Nic.
+
+### Znane błędy
+
+- Brak znanych błędów.
+
 ## 0.1.1 (2027-01-01)
 
 ### Dodano
