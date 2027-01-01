@@ -1,0 +1,52 @@
+# Stawki podatkowe i ZUS na 2025 rok. Kwoty w złotych, stawki jako ułamki.
+# Źródła:
+# - https://zielonalinia.gov.pl/stawki-skladek-na-ubezpieczenia-spoleczne-w-2025-r/
+# - https://www.podatki.biz/artykuly/informacja-zus-w-sprawie-skladki-zdrowotnej-w-2025-r_34_57766.htm
+# - https://www.ifirma.pl/blog/limit-odliczenia-skladki-zdrowotnej-na-podatku-liniowym-2026/
+
+[employee]
+pension = 0.0976
+disability = 0.015
+sickness = 0.0245
+health = 0.09
+
+[employer]
+pension = 0.0976
+disability = 0.065
+accident = 0.0167
+labour_fund = 0.0245
+guaranteed_benefits = 0.001
+
+[tax]
+threshold = 120000
+low_rate = 0.12
+high_rate = 0.32
+yearly_reduction = 3600
+income_max = 1000000  # powyżej dochodzi danina solidarnościowa
+
+[costs]
+standard = 250
+commuting = 300
+author_rate = 0.5
+author_cap = 120000
+contract_rate = 0.2
+
+[limits]
+minimum_wage = 4666
+pension_base_cap = 260190
+youth_relief = 85528
+
+[health_floor]  # zasady podatkowe z 31.12.2021, do których obniża się składkę zdrowotną
+low_rate = 0.17
+high_rate = 0.32
+threshold = 85528
+reduction = 43.76
+
+[business]
+full_base = 5203.80
+preferential_base = 1399.80
+health_min_january = 381.78
+health_min = 314.96
+flat_health = 0.049
+flat_tax = 0.19
+flat_health_cap = 12900

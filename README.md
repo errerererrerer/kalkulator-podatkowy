@@ -1,0 +1,78 @@
+# Kalkulator podatkowy
+
+Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz przelicza VAT. Zna stawki na lata 2025, 2026 i 2027. Działa w terminalu, bez internetu i bez dodatkowych bibliotek.
+
+To pomoc w liczeniu, a nie porada podatkowa.
+
+## Uruchomienie
+
+Potrzebny jest Python 3.11 lub nowszy. W folderze programu wpisz:
+
+```
+python3 -m taxcalc etat 8000
+```
+
+Jedna kwota oznacza to samo wynagrodzenie co miesiąc. Dla zmiennego wynagrodzenia podaj 12 kwot na kolejne miesiące (0 to miesiąc bez pracy).
+
+## Przykłady
+
+| Co chcesz policzyć | Polecenie |
+| --- | --- |
+| Etat, 8000 zł brutto | `python3 -m taxcalc etat 8000` |
+| Jakie brutto daje 6000 zł na rękę | `python3 -m taxcalc etat 6000 --od-netto` |
+| Etat w 2026 roku, miesiąc po miesiącu | `python3 -m taxcalc etat 15000 --rok 2026 --miesiace` |
+| 80% pensji z kosztami autorskimi 50% | `python3 -m taxcalc etat 12000 --kup50 80` |
+| Student do 26 lat na zleceniu | `python3 -m taxcalc zlecenie 5000 --ubezpieczenie student --mlody` |
+| Umowa o dzieło | `python3 -m taxcalc dzielo 5000` |
+| B2B, skala i liniowy obok siebie | `python3 -m taxcalc b2b 15000 --koszty 1000` |
+| Kwota netto z faktury 123 zł | `python3 -m taxcalc vat 123 --od-brutto` |
+
+## Opcje
+
+| Opcja | Gdzie | Znaczenie |
+| --- | --- | --- |
+| `--rok 2026` | wszystko oprócz VAT | rok podatkowy, domyślnie najnowszy |
+| `--od-netto` | wszystko oprócz VAT | podane kwoty są na rękę |
+| `--miesiace` | etat, zlecenie, dzieło | tabela z każdym miesiącem |
+| `--kwota-wolna 300` | etat, zlecenie, dzieło | kwota zmniejszająca podatek z PIT-2: 300, 150, 100 albo 0 zł miesięcznie |
+| `--kup50 100` | etat, zlecenie, dzieło | jaka część wynagrodzenia ma 50% kosztów: 100 to koszty równe 50% podstawy, 50 to 25% podstawy, 0 to brak |
+| `--dojazd` | etat | praca poza miejscem zamieszkania: koszty 300 zł zamiast 250 zł |
+| `--bez-32` | etat | oświadczenie w PIT-2, żeby nie pobierać 32% podatku w ciągu roku |
+| `--mlody` | etat, zlecenie | ulga dla młodych do 26 lat przez cały rok |
+| `--mlody-miesiace 6` | etat, zlecenie | ulga tylko przez pierwsze 6 miesięcy |
+| `--ppk 2 1,5` | etat, zlecenie | wpłaty na PPK w procentach: pracownik, pracodawca |
+| `--ppe 0 3,5` | etat, zlecenie | wpłaty na PPE w procentach: pracownik, pracodawca |
+| `--bez-fp` | etat, zlecenie, B2B | bez Funduszu Pracy (kobiety od 55 lat, mężczyźni od 60 lat); przy etacie i zleceniu także bez FGŚP |
+| `--ubezpieczenie` | zlecenie | `pelne`, `zdrowotne` (masz inny etat) albo `student` |
+| `--bez-chorobowej` | zlecenie | bez dobrowolnej składki chorobowej |
+| `--koszty 1000` | B2B | koszty firmy na miesiąc, bez VAT |
+| `--zus` | B2B | `pelny`, `preferencyjny` albo `ulga-na-start` |
+| `--stawka 8` | VAT | 23, 8, 5 albo 0 |
+| `--od-brutto` | VAT | podana kwota zawiera VAT |
+
+## Czego program nie uwzględnia
+
+- Zakłada cały rok u jednego pracodawcy, bez zwolnień chorobowych i urlopów. Nie obsługuje zlecenia u własnego pracodawcy.
+- Wpłatę pracodawcy na PPK albo PPE opodatkowuje w tym samym miesiącu i nie pilnuje rocznych limitów wpłat.
+- Koszty autorskie razem z przychodem objętym ulgą dla młodych mają limit 120 000 zł rocznie. Powyżej niego ta część wynagrodzenia nie ma kosztów.
+- Składka wypadkowa to 1,67% przez cały rok. W większych firmach może być inna.
+- B2B to skala i podatek liniowy, bez ryczałtu, z dobrowolną składką chorobową. Składkę zdrowotną liczy od dochodu z tego samego miesiąca, a nie z poprzedniego.
+- Rozliczenie roczne jest indywidualne. Wspólne z małżonkiem może dać mniejszy podatek.
+- Dochód ponad 1 000 000 zł rocznie jest odrzucany, bo dochodzi danina solidarnościowa.
+- Podatek zaokrągla się do pełnych złotych, więc kilka kwot brutto może dawać to samo na rękę. Przy `--od-netto` program podaje jedną z nich.
+
+## Jak dodać kolejny rok
+
+Skopiuj plik `taxcalc/data/2027.toml` jako `taxcalc/data/2028.toml` i wpisz nowe stawki. Kodu nie trzeba zmieniać, rok sam pojawi się na liście. Źródła stawek są na początku każdego pliku.
+
+## Testy
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest
+```
+
+## Licencja
+
+MIT, zobacz plik [LICENSE](LICENSE). Historia zmian i znane błędy są w [CHANGELOG.md](CHANGELOG.md).

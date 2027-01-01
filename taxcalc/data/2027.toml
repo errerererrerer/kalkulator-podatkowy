@@ -1,0 +1,53 @@
+# Stawki podatkowe i ZUS na 2027 rok. Kwoty w złotych, stawki jako ułamki.
+# Źródła:
+# - https://eli.gov.pl/api/acts/MP/2026/1098/text/I/M20261098.pdf
+# - https://fakturownia.pl/aktualnosci/wysokosc-skladek-zus-2027-znamy-oficjalne-kwoty-dla-firm
+# - https://www.podatki.biz/artykuly/15-100-zl-to-limit-skladek-zdrowotnych-do-rozliczenia-w-2027-roku_16_64526.htm
+# - Skala bez zmian po wecie z 27.11.2026: https://skutecznyksiegowy.pl/podatki/skala-podatkowa-pit-2027/
+
+[employee]
+pension = 0.0976
+disability = 0.015
+sickness = 0.0245
+health = 0.09
+
+[employer]
+pension = 0.0976
+disability = 0.065
+accident = 0.0167
+labour_fund = 0.0245
+guaranteed_benefits = 0.001
+
+[tax]
+threshold = 120000
+low_rate = 0.12
+high_rate = 0.32
+yearly_reduction = 3600
+income_max = 1000000  # powyżej dochodzi danina solidarnościowa
+
+[costs]
+standard = 250
+commuting = 300
+author_rate = 0.5
+author_cap = 120000
+contract_rate = 0.2
+
+[limits]
+minimum_wage = 4950
+pension_base_cap = 300990
+youth_relief = 85528
+
+[health_floor]  # zasady podatkowe z 31.12.2021, do których obniża się składkę zdrowotną
+low_rate = 0.17
+high_rate = 0.32
+threshold = 85528
+reduction = 43.76
+
+[business]
+full_base = 6019.80
+preferential_base = 1485
+health_min_january = 432.54
+health_min = 445.50
+flat_health = 0.049
+flat_tax = 0.19
+flat_health_cap = 15100
