@@ -1,5 +1,24 @@
 # Historia zmian
 
+## 0.1.1 (2027-01-01)
+
+### Dodano
+
+- Folder docs: jak program liczy, przykłady z wynikami i budowa programu.
+- Schemat działania w README.
+
+### Zmieniono
+
+- Nic w obliczeniach.
+
+### Naprawiono
+
+- Nic.
+
+### Znane błędy
+
+- Brak znanych błędów.
+
 ## 0.1.0 (2027-01-01)
 
 ### Dodano

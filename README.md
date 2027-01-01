@@ -4,12 +4,54 @@ Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz prze
 
 To pomoc w liczeniu, a nie porada podatkowa.
 
+## Jak to działa
+
+```mermaid
+flowchart TD
+    A["Wpisujesz polecenie, kwotę i opcje"] --> B{"Co liczysz?"}
+    B -->|"etat, zlecenie, dzieło"| C{"Kwota brutto czy na rękę?"}
+    C -->|"brutto"| E["12 miesięcy po kolei:<br/>składki, koszty, ulgi, podatek"]
+    C -->|"na rękę"| D["Program szuka kwoty brutto"]
+    D --> E
+    E --> F["Rozliczenie roczne:<br/>dopłata albo zwrot"]
+    B -->|"B2B"| G["ZUS, zdrowotna i podatek za rok:<br/>skala i liniowy obok siebie"]
+    B -->|"VAT"| H["Netto, VAT i brutto"]
+    S[("Stawki roku<br/>2025, 2026, 2027")] --> E
+    S --> G
+    F --> W["Wynik w terminalu"]
+    G --> W
+    H --> W
+```
+
+Dokładny opis jest w folderze docs:
+
+- [Jak program liczy](docs/jak-liczy.md): składki, koszty, podatek i ulgi krok po kroku
+- [Przykłady z wynikami](docs/przyklady.md)
+- [Budowa programu](docs/budowa.md): pliki, dodawanie nowego roku, testy
+
 ## Uruchomienie
 
-Potrzebny jest Python 3.11 lub nowszy. W folderze programu wpisz:
+Potrzebny jest Python 3.11 lub nowszy. Pobierz program (zielony przycisk „Code”, potem „Download ZIP”), rozpakuj go i w jego folderze wpisz:
 
 ```
 python3 -m taxcalc etat 8000
+```
+
+Wynik zaczyna się tak:
+
+```
+Umowa: etat, rok 2027
+
+Styczeń
+  Brutto                                        8000,00 zł
+  Składka emerytalna                             780,80 zł
+  Składka rentowa                                120,00 zł
+  Składka chorobowa                              196,00 zł
+  Składka zdrowotna                              621,29 zł
+  Pozostałe koszty uzyskania przychodu           250,00 zł
+  Zaliczka na podatek                            498,00 zł
+  NA RĘKĘ                                       5783,91 zł
+  Koszt pracodawcy                              9638,40 zł
 ```
 
 Jedna kwota oznacza to samo wynagrodzenie co miesiąc. Dla zmiennego wynagrodzenia podaj 12 kwot na kolejne miesiące (0 to miesiąc bez pracy).
@@ -60,18 +102,6 @@ Jedna kwota oznacza to samo wynagrodzenie co miesiąc. Dla zmiennego wynagrodzen
 - Rozliczenie roczne jest indywidualne. Wspólne z małżonkiem może dać mniejszy podatek.
 - Dochód ponad 1 000 000 zł rocznie jest odrzucany, bo dochodzi danina solidarnościowa.
 - Podatek zaokrągla się do pełnych złotych, więc kilka kwot brutto może dawać to samo na rękę. Przy `--od-netto` program podaje jedną z nich.
-
-## Jak dodać kolejny rok
-
-Skopiuj plik `taxcalc/data/2027.toml` jako `taxcalc/data/2028.toml` i wpisz nowe stawki. Kodu nie trzeba zmieniać, rok sam pojawi się na liście. Źródła stawek są na początku każdego pliku.
-
-## Testy
-
-```
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest
-```
 
 ## Licencja
 
