@@ -1,6 +1,6 @@
 # Kalkulator podatkowy
 
-Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz przelicza VAT. Zna stawki na lata 2025, 2026 i 2027. Działa w terminalu i jako API dla innych programów, bez internetu i bez dodatkowych bibliotek.
+Liczy, ile zostaje na rękę z etatu, zlecenia, umowy o dzieło i B2B, oraz przelicza VAT. Zna stawki na lata 2025, 2026 i 2027. Działa jako aplikacja na Androida, w terminalu i jako API dla innych programów, bez internetu.
 
 To pomoc w liczeniu, a nie porada podatkowa.
 
@@ -8,7 +8,7 @@ To pomoc w liczeniu, a nie porada podatkowa.
 
 ```mermaid
 flowchart TD
-    A["Wpisujesz polecenie, kwotę i opcje"] --> B{"Co liczysz?"}
+    A["Podajesz kwotę i opcje"] --> B{"Co liczysz?"}
     B -->|"etat, zlecenie, dzieło"| C{"Kwota brutto czy na rękę?"}
     C -->|"brutto"| E["12 miesięcy po kolei:<br/>składki, koszty, ulgi, podatek"]
     C -->|"na rękę"| D["Program szuka kwoty brutto"]
@@ -18,7 +18,7 @@ flowchart TD
     B -->|"VAT"| H["Netto, VAT i brutto"]
     S[("Stawki roku<br/>2025, 2026, 2027")] --> E
     S --> G
-    F --> W["Wynik w terminalu"]
+    F --> W["Wynik"]
     G --> W
     H --> W
 ```
@@ -28,9 +28,31 @@ Dokładny opis jest w folderze docs:
 - [Jak program liczy](docs/jak-liczy.md): składki, koszty, podatek i ulgi krok po kroku
 - [Przykłady z wynikami](docs/przyklady.md)
 - [API dla innych programów](docs/api.pl.md): adresy, pola i błędy
-- [Budowa programu](docs/budowa.md): pliki, dodawanie nowego roku, testy
+- [Budowa programu](docs/budowa.md): pliki, aplikacja na Androida, dodawanie nowego roku, testy
 
-## Uruchomienie
+## Aplikacja na Androida
+
+Aplikacja ma trzy zakładki:
+
+- **Umowa**: etat, zlecenie i dzieło, od kwoty brutto albo na rękę. Pokazuje jeden miesiąc, tabelę 12 miesięcy, cały rok i rozliczenie. Możesz wpisać inną kwotę w każdym miesiącu. Pod kwotą są te same opcje co w terminalu.
+- **B2B**: skala i podatek liniowy obok siebie, na miesiąc i na rok.
+- **VAT**: 23, 8, 5 i 0%, w obie strony.
+
+Liczy na telefonie. Nie ma dostępu do internetu i nie wysyła wpisanych kwot.
+
+Potrzebny jest telefon z Androidem 9 lub nowszym i procesorem arm64, czyli prawie każdy z ostatnich lat.
+
+### Instalacja
+
+1. Pobierz na telefon plik `kalkulator-0.3.0.apk` z zakładki „Releases” tego repozytorium. Jeśli go tam nie ma, zbuduj go sam.
+2. Otwórz plik. Przy pierwszej instalacji Android zapyta o zgodę na instalowanie aplikacji z tego źródła.
+3. Nowszą wersję zainstaluj tak samo. Zastąpi poprzednią.
+
+Aplikacja nie aktualizuje się sama. Stawki na kolejny rok przychodzą z nowym plikiem APK.
+
+Jak zbudować APK ze źródeł, opisuje [docs/budowa.md](docs/budowa.md#aplikacja-na-androida).
+
+## Terminal
 
 Potrzebny jest Python 3.11 lub nowszy. Pobierz program (zielony przycisk „Code”, potem „Download ZIP”), rozpakuj go i w jego folderze wpisz:
 
@@ -128,4 +150,4 @@ Wszystkie adresy i pola opisuje [docs/api.pl.md](docs/api.pl.md).
 
 ## Licencja
 
-MIT, zobacz plik [LICENSE](LICENSE). Historia zmian i znane błędy są w [CHANGELOG.md](CHANGELOG.md).
+MIT, zobacz plik [LICENSE](LICENSE). Aplikacja na Androida zawiera też Pythona, Chaquopy, Jetpack Compose i inne składniki. Ich licencje są w pliku [licenses.txt](android/app/src/main/assets/licenses.txt), który jest też w APK. Historia zmian i znane błędy są w [CHANGELOG.md](CHANGELOG.md).

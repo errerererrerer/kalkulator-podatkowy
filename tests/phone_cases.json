@@ -1,0 +1,643 @@
+[
+  {
+    "name": "employment gross",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8 000",
+      "year": 2027
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.0.net": "5783.91",
+      "total.net": "69406.92",
+      "settlement.difference": "5.00"
+    }
+  },
+  {
+    "name": "employment take-home",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "6000",
+      "year": 2027,
+      "from_net": true
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "6000"
+      ],
+      "year": 2027,
+      "from_net": true
+    },
+    "result": {
+      "months.0.gross": "8317.21"
+    }
+  },
+  {
+    "name": "mandate",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.0.net": "3812.19"
+    }
+  },
+  {
+    "name": "specific work",
+    "tab": "contract",
+    "screen": {
+      "kind": "specific_work",
+      "amount": "5000",
+      "year": 2027
+    },
+    "request": {
+      "kind": "specific_work",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.0.net": "4820.00"
+    }
+  },
+  {
+    "name": "author costs on half of the pay",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "year": 2027,
+      "author_percent": "50"
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027,
+      "author_percent": "50"
+    },
+    "result": {
+      "months.0.net": "5990.91"
+    }
+  },
+  {
+    "name": "PPK with the basic rates",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "year": 2027,
+      "savings": {
+        "plan": "ppk",
+        "employee_percent": "2",
+        "employer_percent": "1,5"
+      }
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027,
+      "savings": {
+        "plan": "ppk",
+        "employee_percent": "2",
+        "employer_percent": "1,5"
+      }
+    },
+    "result": {
+      "months.0.net": "5608.91"
+    }
+  },
+  {
+    "name": "youth relief all year",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "year": 2027,
+      "relief_months": 12
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027,
+      "relief_months": 12
+    },
+    "result": {
+      "months.0.net": "6281.91"
+    }
+  },
+  {
+    "name": "student under 26",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027,
+      "insurance": "student",
+      "relief_months": 12
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027,
+      "insurance": "student",
+      "relief_months": 12
+    },
+    "result": {
+      "months.0.net": "5000.00"
+    }
+  },
+  {
+    "name": "student hides savings, sickness and labour fund",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027,
+      "insurance": "student",
+      "relief_months": 12,
+      "savings": {
+        "plan": "ppk",
+        "employee_percent": "2",
+        "employer_percent": "1,5"
+      },
+      "sickness": false,
+      "labour_fund": false
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027,
+      "insurance": "student",
+      "relief_months": 12
+    },
+    "result": {
+      "months.0.net": "5000.00"
+    }
+  },
+  {
+    "name": "mandate hides employment options",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027,
+      "commuting": true,
+      "low_rate_only": true
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.0.net": "3812.19"
+    }
+  },
+  {
+    "name": "employment hides mandate options",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "year": 2027,
+      "insurance": "student",
+      "sickness": false
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.0.net": "5783.91"
+    }
+  },
+  {
+    "name": "specific work keeps only the reduction and author costs",
+    "tab": "contract",
+    "screen": {
+      "kind": "specific_work",
+      "amount": "5000",
+      "year": 2027,
+      "reduction": 0,
+      "author_percent": "100",
+      "commuting": true,
+      "low_rate_only": true,
+      "relief_months": 6,
+      "savings": {
+        "plan": "ppk",
+        "employee_percent": "2",
+        "employer_percent": "1,5"
+      },
+      "insurance": "student",
+      "sickness": false,
+      "labour_fund": false
+    },
+    "request": {
+      "kind": "specific_work",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027,
+      "reduction": "0",
+      "author_percent": "100"
+    },
+    "result": {
+      "months.0.net": "4700.00"
+    }
+  },
+  {
+    "name": "every employment option",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "year": 2027,
+      "reduction": 150,
+      "author_percent": "12,5",
+      "commuting": true,
+      "low_rate_only": true,
+      "relief_months": 3,
+      "savings": {
+        "plan": "ppe",
+        "employee_percent": "0",
+        "employer_percent": "3,5"
+      },
+      "labour_fund": false
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000"
+      ],
+      "year": 2027,
+      "reduction": "150",
+      "author_percent": "12,5",
+      "commuting": true,
+      "low_rate_only": true,
+      "relief_months": 3,
+      "savings": {
+        "plan": "ppe",
+        "employee_percent": "0",
+        "employer_percent": "3,5"
+      },
+      "labour_fund": false
+    },
+    "result": {
+      "months.0.net": "6281.91",
+      "months.0.employer_cost": "9714.40"
+    }
+  },
+  {
+    "name": "mandate without sickness",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027,
+      "sickness": false,
+      "labour_fund": false
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027,
+      "sickness": false,
+      "labour_fund": false
+    },
+    "result": {
+      "months.0.net": "3911.67",
+      "months.0.employer_cost": "5896.50"
+    }
+  },
+  {
+    "name": "mandate with health insurance only",
+    "tab": "contract",
+    "screen": {
+      "kind": "mandate",
+      "amount": "5000",
+      "year": 2027,
+      "insurance": "health_only"
+    },
+    "request": {
+      "kind": "mandate",
+      "amounts": [
+        "5000"
+      ],
+      "year": 2027,
+      "insurance": "health_only"
+    },
+    "result": {
+      "months.0.net": "4370.00"
+    }
+  },
+  {
+    "name": "a month without work",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "8000",
+      "months": [
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "0"
+      ],
+      "year": 2027
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "0"
+      ],
+      "year": 2027
+    },
+    "result": {
+      "months.11.net": "0.00",
+      "settlement.difference": "-296.00"
+    }
+  },
+  {
+    "name": "different take-home amounts",
+    "tab": "contract",
+    "screen": {
+      "kind": "employment",
+      "amount": "6000",
+      "months": [
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "6 000",
+        "7000,50"
+      ],
+      "from_net": true,
+      "year": 2027
+    },
+    "request": {
+      "kind": "employment",
+      "amounts": [
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "6000",
+        "7000,50"
+      ],
+      "year": 2027,
+      "from_net": true
+    },
+    "result": {
+      "months.0.gross": "8317.21",
+      "months.11.net": "7000.50"
+    }
+  },
+  {
+    "name": "business revenue",
+    "tab": "business",
+    "screen": {
+      "amount": "15 000",
+      "costs": "1000",
+      "year": 2027
+    },
+    "request": {
+      "amounts": [
+        "15000"
+      ],
+      "costs": "1000",
+      "year": 2027
+    },
+    "result": {
+      "scale.month.net": "9349.21",
+      "flat.month.net": "9203.58",
+      "scale.year.net": "112190.48",
+      "flat.year.net": "110442.92"
+    }
+  },
+  {
+    "name": "business take-home has its own revenue in each form",
+    "tab": "business",
+    "screen": {
+      "amount": "9000",
+      "costs": "1000",
+      "from_net": true,
+      "year": 2027
+    },
+    "request": {
+      "amounts": [
+        "9000"
+      ],
+      "costs": "1000",
+      "from_net": true,
+      "year": 2027
+    },
+    "result": {
+      "scale.month.revenue": "14408.11",
+      "flat.month.revenue": "14735.74",
+      "scale.month.net": "9000.00",
+      "flat.month.net": "9000.01"
+    }
+  },
+  {
+    "name": "business without the labour fund",
+    "tab": "business",
+    "screen": {
+      "amount": "15000",
+      "costs": "0",
+      "labour_fund": false,
+      "year": 2027
+    },
+    "request": {
+      "amounts": [
+        "15000"
+      ],
+      "labour_fund": false,
+      "year": 2027
+    },
+    "result": {
+      "scale.month.social": "1904.66"
+    }
+  },
+  {
+    "name": "start relief hides the labour fund",
+    "tab": "business",
+    "screen": {
+      "amount": "15000",
+      "costs": "",
+      "social": "start_relief",
+      "labour_fund": false,
+      "year": 2027
+    },
+    "request": {
+      "amounts": [
+        "15000"
+      ],
+      "social": "start_relief",
+      "year": 2027
+    },
+    "result": {
+      "scale.month.social": "0.00"
+    }
+  },
+  {
+    "name": "preferential contributions",
+    "tab": "business",
+    "screen": {
+      "amount": "15000",
+      "costs": "0",
+      "social": "preferential",
+      "year": 2027
+    },
+    "request": {
+      "amounts": [
+        "15000"
+      ],
+      "social": "preferential",
+      "year": 2027
+    },
+    "result": {
+      "scale.month.social": "469.85"
+    }
+  },
+  {
+    "name": "VAT added to a net amount",
+    "tab": "vat",
+    "screen": {
+      "amount": "100"
+    },
+    "request": {
+      "amount": "100"
+    },
+    "result": {
+      "vat": "23.00",
+      "gross": "123.00"
+    }
+  },
+  {
+    "name": "VAT taken from a gross amount",
+    "tab": "vat",
+    "screen": {
+      "amount": "123",
+      "from_gross": true
+    },
+    "request": {
+      "amount": "123",
+      "from_gross": true
+    },
+    "result": {
+      "net": "100.00",
+      "vat": "23.00"
+    }
+  },
+  {
+    "name": "VAT rate 8",
+    "tab": "vat",
+    "screen": {
+      "amount": "100,00",
+      "rate": 8
+    },
+    "request": {
+      "amount": "100,00",
+      "rate": 8
+    },
+    "result": {
+      "gross": "108.00"
+    }
+  },
+  {
+    "name": "VAT rate 5",
+    "tab": "vat",
+    "screen": {
+      "amount": "100,00",
+      "rate": 5
+    },
+    "request": {
+      "amount": "100,00",
+      "rate": 5
+    },
+    "result": {
+      "gross": "105.00"
+    }
+  },
+  {
+    "name": "VAT rate 0",
+    "tab": "vat",
+    "screen": {
+      "amount": "100,00",
+      "rate": 0
+    },
+    "request": {
+      "amount": "100,00",
+      "rate": 0
+    },
+    "result": {
+      "gross": "100.00"
+    }
+  }
+]

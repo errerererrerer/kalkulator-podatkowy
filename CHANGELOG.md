@@ -1,5 +1,25 @@
 # Historia zmian
 
+## 0.3.0 (2027-01-02)
+
+### Dodano
+
+- Aplikacja na Androida z zakładkami Umowa, B2B i VAT. Liczy bez internetu, tymi samymi obliczeniami co terminal.
+- Moduł `taxcalc.bridge`: jedna funkcja dla programów, które mają kalkulator w sobie.
+- Licencje składników aplikacji.
+
+### Zmieniono
+
+- Nic w obliczeniach, w poleceniach terminala ani w API.
+
+### Naprawiono
+
+- Nic.
+
+### Znane błędy
+
+- Przy B2B i kwocie na rękę średnia z miesiąca może się różnić o grosz od wpisanej kwoty.
+
 ## 0.2.0 (2027-01-01)
 
 ### Dodano

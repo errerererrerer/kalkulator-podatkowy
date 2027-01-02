@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalkulator podatkowy</string>
+    <string name="currency">zł</string>
+    <string name="percent">%</string>
+    <string name="amount">%1$s zł</string>
+    <string name="whole_amount">%1$d zł</string>
+
+    <string name="contract">Rodzaj umowy</string>
+    <string name="contract_tab">Umowa</string>
+    <string name="contract_title">Wynagrodzenie z umowy</string>
+    <string name="contract_employment">Etat</string>
+    <string name="contract_mandate">Zlecenie</string>
+    <string name="contract_specific_work">Dzieło</string>
+    <string name="amount_kind">Podaję kwotę</string>
+    <string name="amount_gross">Brutto</string>
+    <string name="amount_net">Na rękę</string>
+    <string name="year">Rok</string>
+    <string name="monthly_amount">Kwota na miesiąc</string>
+
+    <string name="changing_pay">Inna kwota w każdym miesiącu</string>
+    <string name="month_without_work">Wpisz 0 w miesiącu bez pracy.</string>
+    <string-array name="months">
+        <item>Styczeń</item>
+        <item>Luty</item>
+        <item>Marzec</item>
+        <item>Kwiecień</item>
+        <item>Maj</item>
+        <item>Czerwiec</item>
+        <item>Lipiec</item>
+        <item>Sierpień</item>
+        <item>Wrzesień</item>
+        <item>Październik</item>
+        <item>Listopad</item>
+        <item>Grudzień</item>
+    </string-array>
+
+    <string name="options_show">Pokaż opcje</string>
+    <string name="options_hide">Ukryj opcje</string>
+    <string name="insurance">Ubezpieczenie</string>
+    <string name="insurance_full">Pełne</string>
+    <string name="insurance_health">Tylko zdrowotne</string>
+    <string name="insurance_student">Student do 26 lat</string>
+    <string name="sickness_insurance">Dobrowolna składka chorobowa</string>
+    <string name="reduction">Kwota zmniejszająca podatek z PIT-2, na miesiąc</string>
+    <string name="author_costs">Część pensji z kosztami autorskimi 50%</string>
+    <string name="author_costs_hint" formatted="false">Od 0 do 100. Wpisane 100 to koszty równe 50% podstawy, a 50 to 25%.</string>
+    <string name="commuting">Dojazd: praca poza miejscem zamieszkania</string>
+    <string name="low_rate_only">Oświadczenie o niepobieraniu 32% podatku</string>
+    <string name="youth_relief">Ulga dla młodych do 26 lat</string>
+    <plurals name="relief_months">
+        <item quantity="one">Ulga przez pierwszy %1$d miesiąc roku</item>
+        <item quantity="few">Ulga przez pierwsze %1$d miesiące roku</item>
+        <item quantity="many">Ulga przez pierwsze %1$d miesięcy roku</item>
+        <item quantity="other">Ulga przez pierwsze %1$d miesiąca roku</item>
+    </plurals>
+    <string name="savings">Oszczędzanie na emeryturę</string>
+    <string name="savings_none">Brak</string>
+    <string name="savings_ppk">PPK</string>
+    <string name="savings_ppe">PPE</string>
+    <string name="employee_percent">Pracownik</string>
+    <string name="employer_percent">Pracodawca</string>
+    <string name="labour_fund">Składka na Fundusz Pracy</string>
+
+    <string name="loading">Liczę…</string>
+    <string name="enter_monthly_amounts">Wpisz kwotę w każdym miesiącu, a policzę resztę.</string>
+    <string name="enter_amount">Wpisz kwotę, a policzę resztę.</string>
+    <string name="net_month">Na rękę w styczniu %1$d</string>
+    <string name="net_year">Na rękę w całym roku</string>
+    <string name="whole_year">Cały rok %1$d</string>
+    <string name="settlement">Rozliczenie roczne (bez małżonka i innych ulg)</string>
+    <string name="settlement_to_pay">Do dopłaty</string>
+    <string name="settlement_refund">Do zwrotu</string>
+    <string name="settlement_even">Bez dopłaty i zwrotu</string>
+    <string name="months_title">Miesiąc po miesiącu</string>
+    <string name="month">Miesiąc</string>
+    <string name="tax_short">Podatek</string>
+    <string name="item_gross">Brutto</string>
+    <string name="item_pension">Składka emerytalna</string>
+    <string name="item_disability">Składka rentowa</string>
+    <string name="item_sickness">Składka chorobowa</string>
+    <string name="item_health">Składka zdrowotna</string>
+    <string name="item_tax">Zaliczka na podatek</string>
+    <string name="item_employee_savings">Wpłata pracownika na PPK lub PPE</string>
+    <string name="item_employer_savings">Wpłata pracodawcy na PPK lub PPE</string>
+    <string name="item_employer_cost">Koszt pracodawcy</string>
+    <string name="calculation_failed">Nie udało się policzyć. Zamknij aplikację i otwórz ją ponownie.</string>
+
+    <string name="business_tab">B2B</string>
+    <string name="business_title">Własna firma (B2B)</string>
+    <string name="revenue">Przychód</string>
+    <string name="business_revenue_amount">Przychód na miesiąc, bez VAT</string>
+    <string name="business_net_amount">Średnio na rękę na miesiąc</string>
+    <string name="business_costs_amount">Koszty firmy na miesiąc, bez VAT</string>
+    <string name="social">Rodzaj ZUS</string>
+    <string name="social_full">Pełny</string>
+    <string name="social_preferential">Preferencyjny</string>
+    <string name="social_start_relief">Ulga na start</string>
+    <string name="average_month">Średnio na miesiąc w %1$d</string>
+    <string name="amounts_in_zloty">Kwoty w zł</string>
+    <string name="tax_scale">Skala</string>
+    <string name="flat_tax">Liniowy</string>
+    <string name="costs">Koszty</string>
+    <string name="social_contributions">Składki społeczne</string>
+
+    <string name="vat_title">VAT</string>
+    <string name="vat_net">Netto</string>
+    <string name="vat_gross">Brutto</string>
+    <string name="vat_rate">Stawka</string>
+    <string name="whole_percent">%1$d%%</string>
+    <string name="vat_amount">Kwota</string>
+
+    <string name="not_advice">Kalkulator pomaga w liczeniu. To nie jest porada podatkowa.</string>
+</resources>

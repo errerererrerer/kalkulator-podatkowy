@@ -11,7 +11,7 @@ Every response has `Content-Type: application/json` and a `Content-Length` equal
 ## GET /v1/health
 Returns `status` (`ok`) and `version` (the `taxcalc.__version__` value).
 `curl -sS http://127.0.0.1:8660/v1/health`
-Response: `{"status": "ok", "version": "0.2.0"}`
+Response: `{"status": "ok", "version": "0.3.0"}`
 ## GET /v1/years
 Returns `years`, the list from `available_years()`, and `default`, the last available year.
 `curl -sS http://127.0.0.1:8660/v1/years`

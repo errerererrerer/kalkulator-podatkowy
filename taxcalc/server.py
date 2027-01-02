@@ -4,15 +4,23 @@ import argparse
 import json
 import sys
 from collections.abc import Callable
-from decimal import Decimal, InvalidOperation
 from http import HTTPStatus
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, WSGIRequestHandler
 
 from taxcalc import __version__
-from taxcalc.api import RequestError, business_result, contract_result, vat_result, years_result
+from taxcalc.api import business_result, contract_result, vat_result, years_result
+from taxcalc.requests import (
+    BAD_REQUEST,
+    INVALID_VALUE,
+    RequestFailure,
+    calculate,
+    error_body,
+    parse_body,
+)
 
 MAX_BODY = 65536
+FAILURE_STATUS = {BAD_REQUEST: 400, INVALID_VALUE: 422}
 
 
 def _response(
@@ -63,34 +71,22 @@ def _content_length(environ: dict) -> int:
     try:
         length = int(raw)
     except (TypeError, ValueError, OverflowError) as error:
-        raise _HttpError(400, "bad_request", "Content-Length: expected an integer") from error
+        raise _HttpError(400, BAD_REQUEST, "Content-Length: expected an integer") from error
     if length < 0:
-        raise _HttpError(400, "bad_request", "Content-Length: expected a non-negative integer")
+        raise _HttpError(400, BAD_REQUEST, "Content-Length: expected a non-negative integer")
     if length > MAX_BODY:
         raise _HttpError(413, "too_large", "Request body too large")
     return length
 
 
 def _read_json(environ: dict) -> object:
-    """Read and decode a JSON request body in its own exception boundary."""
+    """Read and decode a JSON request body."""
     length = _content_length(environ)
     try:
         body = environ["wsgi.input"].read(length)
-        return json.loads(body, parse_float=Decimal)
-    except InvalidOperation as error:
-        raise _HttpError(400, "bad_request", "JSON number out of range") from error
-    except (UnicodeDecodeError, ValueError, RecursionError) as error:
-        raise _HttpError(400, "bad_request", str(error)) from error
-
-
-def _calculate(handler: Callable, data: object) -> dict:
-    """Map request validation and calculation errors to HTTP responses."""
-    try:
-        return handler(data)
-    except RequestError as error:
-        raise _HttpError(400, "bad_request", str(error)) from error
     except ValueError as error:
-        raise _HttpError(422, "invalid_value", str(error)) from error
+        raise _HttpError(400, BAD_REQUEST, str(error)) from error
+    return parse_body(body)
 
 
 def _dispatch(environ: dict) -> dict:
@@ -103,20 +99,19 @@ def _dispatch(environ: dict) -> dict:
         raise _HttpError(405, "method_not_allowed", "Method not allowed", allow=method)
     if method == "GET":
         return handler()
-    return _calculate(handler, _read_json(environ))
-
-
-def _error_body(error: _HttpError) -> dict:
-    """Build the public error object."""
-    return {"error": {"code": error.code, "message": error.message}}
+    return calculate(handler, _read_json(environ))
 
 
 def application(environ: dict, start_response: Callable) -> list[bytes]:
     """Handle one WSGI request."""
     try:
         data = _dispatch(environ)
+    except RequestFailure as failure:
+        body = error_body(failure.code, failure.message)
+        return _response(start_response, FAILURE_STATUS[failure.code], body)
     except _HttpError as error:
-        return _response(start_response, error.status, _error_body(error), error.allow)
+        body = error_body(error.code, error.message)
+        return _response(start_response, error.status, body, error.allow)
     return _response(start_response, 200, data)
 
 

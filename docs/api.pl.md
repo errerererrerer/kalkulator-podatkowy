@@ -11,7 +11,7 @@ Każda odpowiedź ma nagłówek `Content-Type: application/json` oraz `Content-L
 ## GET /v1/health
 Zwraca `status` (wartość `ok`) i `version` (wartość `taxcalc.__version__`).
 `curl -sS http://127.0.0.1:8660/v1/health`
-Odpowiedź: `{"status": "ok", "version": "0.2.0"}`
+Odpowiedź: `{"status": "ok", "version": "0.3.0"}`
 ## GET /v1/years
 Zwraca `years`, czyli listę z `available_years()`, oraz `default`, czyli ostatni dostępny rok.
 `curl -sS http://127.0.0.1:8660/v1/years`
